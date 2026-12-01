@@ -14,7 +14,9 @@ using namespace HS;
 
 #include "ADSREG.h"
 #include "ADEG.h"
+#ifndef NO_QUANT_APPLETS
 #include "ASR.h"
+#endif
 #include "AttenuateOffset.h"
 #include "Binary.h"
 #include "BootsNCat.h"
@@ -29,8 +31,12 @@ using namespace HS;
 #include "TruthCat3.h"
 #include "TruthCat4.h"
 #include "Calibr8.h"
+#ifndef NO_QUANT_APPLETS
 #include "Carpeggio.h"
+#endif
+#ifndef NO_QUANT_APPLETS
 #include "Chordinator.h"
+#endif
 #include "ClockDivider.h"
 #include "ClkToGate.h"
 #include "ClockSkip.h"
@@ -40,14 +46,22 @@ using namespace HS;
 // #include "CVSeq.h"
 #include "DivSeq.h"
 #include "DivSeq10.h"
+#ifndef NO_DRUMMAP
 #include "DrumMap.h"
+#endif
+#ifndef NO_QUANT_APPLETS
 #include "DualQuant.h"
+#endif
+#ifndef NO_QUANT_APPLETS
 #include "SeQuant.h"
+#endif
 #ifdef PEWPEWPEW
 #include "OffsetQuant.h"
 #endif
 #include "TwoRings.h"
+#ifndef NO_QUANT_APPLETS
 #include "DuoTET.h"
+#endif
 #include "EbbAndLfo.h"
 #ifdef ENABLE_APP_ENIGMA
 #include "EnigmaJr.h"
@@ -90,7 +104,9 @@ using namespace HS;
 #include "ResetClock.h"
 #include "RndWalk.h"
 #include "RunglBook.h"
+#ifndef NO_QUANT_APPLETS
 #include "ScaleDuet.h"
+#endif
 #include "Schmitt.h"
 #include "Scope.h"
 #include "SequenceX.h"
@@ -104,9 +120,13 @@ using namespace HS;
 #include "Shredder.h"
 #include "Shuffle.h"
 #include "Slew.h"
+#ifndef NO_QUANT_APPLETS
 #include "Squanch.h"
+#endif
 #include "Stairs.h"
+#ifndef NO_QUANT_APPLETS
 #include "Strum.h"
+#endif
 #include "Switch.h"
 #include "SwitchSeq.h"
 #include "TB3PO.h"
@@ -137,7 +157,9 @@ using namespace HS;
 constexpr Registry reg = Registry<HemisphereApplet, HS::APPLET_SLOTS  // unused ID's: 2, 87, 98 (update this list if you use one)
     , DeclareApplet<ADSREG, 8, CAT_MODULATOR>
     , DeclareApplet<ADEG, 34, CAT_MODULATOR>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<MiniASR, 47, CAT_MODULATOR | CAT_QUANTIZER>
+#endif
     , DeclareApplet<AttenuateOffset, 56, CAT_UTILITY>
     , DeclareApplet<Binary, 41, CAT_LOGIC | CAT_MODULATOR>
     , DeclareApplet<BitBeat, 79, CAT_MODULATOR>
@@ -148,8 +170,12 @@ constexpr Registry reg = Registry<HemisphereApplet, HS::APPLET_SLOTS  // unused 
     , DeclareApplet<Button, 65, CAT_UTILITY>
     , DeclareApplet<Calculate, 12, CAT_UTILITY>
     , DeclareApplet<Calibr8, 88, CAT_UTILITY>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<Carpeggio, 32, CAT_SEQUENCER | CAT_QUANTIZER>
+#endif
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<Chordinator, 64, CAT_QUANTIZER>
+#endif
     , DeclareApplet<ClockDivider, 6, CAT_CLOCKING>
     , DeclareApplet<ClkToGate, 78, CAT_CLOCKING>
     , DeclareApplet<ClockSkip, 28, CAT_CLOCKING>
@@ -161,10 +187,16 @@ constexpr Registry reg = Registry<HemisphereApplet, HS::APPLET_SLOTS  // unused 
     , DeclareApplet<DivSeq, 68, CAT_SEQUENCER | CAT_CLOCKING>
     , DeclareApplet<DivSeq10, 80, CAT_SEQUENCER | CAT_CLOCKING>
     , DeclareApplet<DrLoFi, 16, CAT_OTHER>
+#ifndef NO_DRUMMAP
     , DeclareApplet<DrumMap, 57, CAT_SEQUENCER>
+#endif
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<DualQuant, 9, CAT_QUANTIZER>
+#endif
     // , DeclareApplet<OffsetQuant, 90, CAT_QUANTIZER>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<DuoTET, 63, CAT_QUANTIZER>
+#endif
     , DeclareApplet<EbbAndLfo, 7, CAT_MODULATOR>
 #ifdef ENABLE_APP_ENIGMA
     , DeclareApplet<EnigmaJr, 45, CAT_SEQUENCER>
@@ -203,12 +235,16 @@ constexpr Registry reg = Registry<HemisphereApplet, HS::APPLET_SLOTS  // unused 
     , DeclareApplet<ResetClock, 70, CAT_UTILITY | CAT_CLOCKING>
     , DeclareApplet<RndWalk, 69, CAT_MODULATOR>
     , DeclareApplet<RunglBook, 44, CAT_MODULATOR>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<ScaleDuet, 26, CAT_QUANTIZER>
+#endif
     , DeclareApplet<Schmitt, 40, CAT_LOGIC>
     , DeclareApplet<Scope, 23, CAT_OTHER>
     , DeclareApplet<Seq32, 75, CAT_SEQUENCER>
     , DeclareApplet<SeqPlay7, 76, CAT_SEQUENCER>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<SeQuant, 86, CAT_QUANTIZER>
+#endif
     , DeclareApplet<SequenceX, 14, CAT_SEQUENCER>
     // , DeclareApplet<ShiftArp, 96, CAT_SEQUENCER>
     , DeclareApplet<ShiftGate, 48, CAT_LOGIC | CAT_MODULATOR | CAT_CLOCKING>
@@ -216,9 +252,13 @@ constexpr Registry reg = Registry<HemisphereApplet, HS::APPLET_SLOTS  // unused 
     , DeclareApplet<Shredder, 58, CAT_MODULATOR>
     , DeclareApplet<Shuffle, 36, CAT_CLOCKING>
     , DeclareApplet<Slew, 19, CAT_MODULATOR>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<Squanch, 46, CAT_QUANTIZER>
+#endif
     , DeclareApplet<Stairs, 61, CAT_MODULATOR>
+#ifndef NO_QUANT_APPLETS
     , DeclareApplet<Strum, 74, CAT_QUANTIZER>
+#endif
     , DeclareApplet<Switch, 3, CAT_UTILITY>
     //, DeclareApplet<SwitchSeq, 38, CAT_UTILITY>
     , DeclareApplet<TB_3PO, 60, CAT_SEQUENCER>

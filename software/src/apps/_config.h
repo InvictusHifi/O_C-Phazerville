@@ -42,6 +42,9 @@ namespace menu = OC::menu;
 #include "ScaleEditor.h"
 #include "WaveformEditor.h"
 #include "PongGame.h"
+#ifdef ENABLE_APP_HUMANISE
+#include "Humanise.h"
+#endif
 #include "Backup.h"
 #include "SETTINGS.h"
 
@@ -127,6 +130,9 @@ static AppContainer<void // this space intentionally left blank
 #endif
 #ifdef ENABLE_APP_REFERENCES
   , AppReferences
+#endif
+#ifdef ENABLE_APP_HUMANISE
+  , AppHumanise
 #endif
 #ifdef ENABLE_APP_PONG
   , AppPong
