@@ -160,7 +160,9 @@ AppletRegistry reg{
     DeclareApplet<ClkToGate>{78, 0x04},
     DeclareApplet<DivSeq>{68, 0x06},
     DeclareApplet<DivSeq10>{80, 0x06},
+#ifndef NO_DRUMMAP
     DeclareApplet<DrumMap>{57, 0x02},
+#endif
     DeclareApplet<EuclidX>{15, 0x02},
     DeclareApplet<MarkoV>{98, 0x00},
     DeclareApplet<MarkovPerc>{97, 0x00},
@@ -171,10 +173,14 @@ AppletRegistry reg{
     DeclareApplet<ProbabilityMelody>{62, 0x04},
     DeclareApplet<SequenceX>{14, 0x02},
     DeclareApplet<Shredder>{58, 0x01},
+#ifndef NO_QUANT_APPLETS
     DeclareApplet<Strum>{74, 0x08},
+#endif
     DeclareApplet<TwoRings>{18, 0x02},
     DeclareApplet<TB_3PO>{60, 0x02},
+#ifndef NO_QUANT_APPLETS
     DeclareApplet<Squanch>{46, 0x08},
+#endif
 
     DeclareApplet<ADSREG>{8, 0x01},
     DeclareApplet<ADEG>{34, 0x01},

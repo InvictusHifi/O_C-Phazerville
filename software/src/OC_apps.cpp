@@ -70,6 +70,7 @@ namespace menu = OC::menu;
 #include "APP_WAVEFORMEDITOR.h"
 #endif
 #include "APP_PONGGAME.h"
+#include "APP_HUMANISE.h"
 #include "APP_Backup.h"
 #include "APP_SETTINGS.h"
 
@@ -161,6 +162,9 @@ static constexpr OC::App available_apps[] = {
 #ifndef NO_HEMISPHERE
   DECLARE_APP('W','A', "Waveform Editor", WaveformEditor),
 #endif
+  #ifdef ENABLE_APP_HUMANISE
+  DECLARE_APP('H','U', "Humanise", HUMANISE),
+  #endif
   #ifdef ENABLE_APP_PONG
   DECLARE_APP('P','O', "Pong", PONGGAME),
   #endif
